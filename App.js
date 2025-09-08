@@ -1,15 +1,52 @@
+import React, { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
-
+import CustomButton from './componentes/CustomButton/CustomButton';
+import TextInputBox from './componentes/TextInputBox/TextInputBox';
+import { funcaoSoma, funcaoDiv, funcaoMult, funcaoSub } from './acoes/FuncaoSoma';
 export default function App() {
+  const [number1, setNumber1] = useState('');
+  const [number2, setNumber2] = useState('');
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
       <StatusBar style="auto" />
+      <Text style={styles.title}>Conta de Dois Números</Text>
+      <TextInputBox
+        value={number1}
+        onChangeText={setNumber1}
+        placeholder="Digite o primeiro número"
+        keyboardType="numeric"
+      />
+      <TextInputBox
+        value={number2}
+        onChangeText={setNumber2}
+        placeholder="Digite o segundo número"
+        keyboardType="numeric"
+      />
+
+      <CustomButton
+        title="Somar"
+        onPress={() => funcaoSoma(number1, number2)}
+        style={styles.button}
+      />
+        <CustomButton
+        title="Subtrair"
+        onPress={() => funcaoSub(number1, number2)}
+        style={styles.button}
+      />
+        <CustomButton
+        title="Multiplicar"
+        onPress={() => funcaoMult(number1, number2)}
+        style={styles.button}
+      />
+        <CustomButton
+        title="Dividir"
+        onPress={() => funcaoDiv(number1, number2)}
+        style={styles.button}
+      />
     </View>
   );
 }
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -17,4 +54,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  title: {
+    fontSize: 24,
+    marginBottom: 20,
+  }
 });
